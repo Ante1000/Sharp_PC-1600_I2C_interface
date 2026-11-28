@@ -18,13 +18,12 @@
 210 T$ = "I2C interface PC1600" : Y = 0 : GOSUB 700
 220 N = INT (MEM / 1024 + .5) : GOSUB 850
 230 T$ = "RAM " + N$ + " kB" : Y = 3 : GOSUB 700
-240 GOSUB 1100 : T$ = C$ : Y = 2 : GOSUB 700 : OS = -1
+240 GOSUB 1100 : T$ = C$ : Y = 2 : GOSUB 700 : OQ = -1
 250 WAIT 0 : PRINT "S = MEASURE SPEED, OTHER KEY = STOP"
 260 GOSUB 1000
 300 REM --- CLOCK: ONLY THE CHANGED DIGITS ARE WRITTEN (SS, MM WHEN SS = 0, HH WHEN MM = 0) ---
-310 Q = INT ((TIME - INT (TIME)) * 10000 + .5) : S = Q - 100 * INT (Q / 100)
-315 IF S = OS THEN 340
-320 OS = S : N = S : GOSUB 860 : T$ = N$ : Y = 2 : X = 15 : GOSUB 600
+310 Q = INT ((TIME - INT (TIME)) * 10000 + .5) : IF Q = OQ THEN 310
+320 OQ = Q : S = Q - 100 * INT (Q / 100) : N = S : GOSUB 860 : T$ = N$ : Y = 2 : X = 15 : GOSUB 600
 325 IF S <> 0 THEN 340
 330 N = INT (Q / 100) : GOSUB 860 : T$ = N$ : X = 12 : GOSUB 600 : IF N <> 0 THEN 340
 335 B = INT (TIME) : N = B - 100 * INT (B / 100) : GOSUB 860 : T$ = N$ : X = 9 : GOSUB 600
@@ -54,15 +53,15 @@
 990 WAIT 0 : PRINT "I2C ERROR E="; E : BEEP 3 : END
 1000 REM --- I2C SPEED: READS OF 255 B MINUS PRESENCE TESTS (THE CALL OVERHEAD), APPROX. ---
 1010 T$ = "I2C freq: measuring" : Y = 1 : GOSUB 700
-1015 WAIT 64 : PRINT "Measuring I2C speed (35 s, a dot = a call)..." : WAIT 0
+1015 WAIT 64 : PRINT "Measuring I2C speed (10 s, a dot = a call)..." : WAIT 0
 1020 POKE TX, 8
-1030 POKE IA, D, 0, 0 : G = 15 : GOSUB 1200 : OV = (H + .5) / N
+1030 POKE IA, D, 0, 0 : G = 5 : GOSUB 1200 : OV = (H + .5) / N
 1040 POKE IA, D, 1, 255 : GOSUB 1200 : IF E <> 0 THEN 990
 1050 T = (H + .5) / N - OV : FQ = 0 : IF T > 0 THEN LET FQ = INT (2322 / T / 1000 + .5)
 1060 REM 2322 SCL CLOCKS PER READ: ADDR+BYTE 18, ADDR 9, 255 BYTES * 9
 1065 WAIT 0 : PRINT "I2C approx. "; FQ; " kHz"
 1070 N = FQ : GOSUB 850 : T$ = "I2C freq: " + N$ + " kHz" : Y = 1 : GOSUB 700
-1080 GOSUB 1100 : T$ = C$ : Y = 2 : GOSUB 700 : OS = -1 : RETURN
+1080 GOSUB 1100 : T$ = C$ : Y = 2 : GOSUB 700 : OQ = -1 : RETURN
 1100 REM --- CLOCK TEXT FROM TIME (MMDDHH.mmss) INTO C$ ---
 1110 B = TIME : X = INT (B) : Q = INT ((B - X) * 10000 + .5)
 1120 N = X - 100 * INT (X / 100) : GOSUB 860 : C$ = "TIME: " + N$ + ":"

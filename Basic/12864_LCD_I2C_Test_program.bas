@@ -45,12 +45,12 @@
 420 FOR J = 1 TO 16 : READ R0, R1, R2, R3, R4, R5, R6, R7
 422 POKE P, R0, R1, R2, R3, R4, R5, R6, R7 : P = P + 8 : NEXT J
 430 GOSUB 900 : NEXT Q : RETURN
-600 SU = 2 ^ (4 - INT (Y / 2)) : SD = 256 / SU : UP = 0 : GOSUB 610
+600 SU = 2 ^ (4 - INT (Y / 2)) : DV = 256 / SU : UP = 0 : GOSUB 610
 605 UP = 1 : Y = Y + 1 : GOSUB 610 : Y = Y - 1 : RETURN
 610 POKE TX, &80, &B0 + Y, &80, &10 + INT ((X + CO) / 16), &80, (X + CO) AND 15, &40 : P = TX + 7
 620 FOR J = 1 TO LEN (T$) : M$ = MID$ (T$, J, 1) : A = ASC (M$) : GOSUB 800 : NEXT J : GOTO 900
 700 REM --- LINE Y (0,2,4,6) SHIFTED DOWN: 4,3,2,1 DOTS = PAGES Y AND Y+1, T$ CENTRED ---
-702 SU = 2 ^ (4 - INT (Y / 2)) : SD = 256 / SU : UP = 0 : GOSUB 710
+702 SU = 2 ^ (4 - INT (Y / 2)) : DV = 256 / SU : UP = 0 : GOSUB 710
 704 IF Y = 6 THEN RETURN
 706 UP = 1 : Y = Y + 1 : GOSUB 710 : Y = Y - 1 : RETURN
 710 POKE TX, &80, &B0 + Y, &80, &10, &80, CO + 1, &40 : P = TX + 7
@@ -69,8 +69,8 @@
 836 IF UP = 1 THEN 843
 841 POKE P, C0 * SU AND 255, C1 * SU AND 255, C2 * SU AND 255
 842 POKE P + 3, C3 * SU AND 255, C4 * SU AND 255, 0 : P = P + 6 : RETURN
-843 POKE P, INT (C0 / SD), INT (C1 / SD), INT (C2 / SD)
-844 POKE P + 3, INT (C3 / SD), INT (C4 / SD), 0 : P = P + 6 : RETURN
+843 POKE P, INT (C0 / DV), INT (C1 / DV), INT (C2 / DV)
+844 POKE P + 3, INT (C3 / DV), INT (C4 / DV), 0 : P = P + 6 : RETURN
 850 REM --- N AS TEXT WITHOUT THE BLANK INTO N$ ---
 852 N$ = STR$ (N) : IF LEFT$ (N$, 1) = " " THEN LET N$ = MID$ (N$, 2)
 854 RETURN

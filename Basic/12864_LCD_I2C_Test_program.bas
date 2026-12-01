@@ -7,7 +7,7 @@
 55 REM --- CLOCK TO 12:00:00 (THE DATE STAYS; TIME = MMDDHH.mmss) ---
 56 B = INT (INT (TIME) / 100) * 100 + 12 : TIME = B
 60 DIM F(194) : DIM U(194) : AD = &A0 : SH = &C8 : CO = 0 : CT = 32 : RR = &25
-62 WAIT 64 : PRINT "Reading the font..." : WAIT 0
+62 WAIT 64 : PRINT "Reading the font... (version b15b1ed)" : WAIT 0
 64 FOR J = 0 TO 194 : READ F(J) : NEXT J : FOR J = 0 TO 194 : READ U(J) : NEXT J
 70 D = &3F
 72 POKE IA, D, 0, 0 : CALL IC, E : IF E = 0 THEN 80

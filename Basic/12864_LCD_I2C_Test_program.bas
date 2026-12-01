@@ -49,13 +49,13 @@
 591 L = 16 : IF Y > 1 THEN LET L = 8
 592 IF Y > 3 THEN LET L = 4
 593 IF Y > 5 THEN LET L = 2
-594 O = 256 / L : V = 0 : RETURN
-600 GOSUB 590 : GOSUB 610
+594 O = 256 / L : RETURN
+600 V = 0 : GOSUB 610
 605 V = 1 : Y = Y + 1 : GOSUB 610 : Y = Y - 1 : RETURN
 610 POKE TX, &80, &B0 + Y, &80, &10 + INT ((X + CO) / 16), &80, (X + CO) AND 15, &40 : P = TX + 7
 620 FOR J = 1 TO LEN (T$) : M$ = MID$ (T$, J, 1) : A = ASC (M$) : GOSUB 800 : NEXT J : GOTO 900
 700 REM --- LINE Y (0,2,4,6) SHIFTED DOWN: 4,3,2,1 DOTS = PAGES Y AND Y+1, T$ CENTRED ---
-702 GOSUB 590 : GOSUB 710
+702 V = 0 : GOSUB 710
 704 IF Y = 6 THEN RETURN
 706 V = 1 : Y = Y + 1 : GOSUB 710 : Y = Y - 1 : RETURN
 710 POKE TX, &80, &B0 + Y, &80, &10, &80, CO + 1, &40 : P = TX + 7
@@ -68,6 +68,7 @@
 758 POKE TX + 131, PEEK (TX + 131) OR 2 : POKE TX + 132, PEEK (TX + 132) OR 6 : GOTO 900
 800 REM --- CHARACTER A: 5 COLUMNS + BLANK AT P, V = 0 LOWER PAGE, 1 UPPER PAGE ---
 810 IF A < 45 OR A > 122 THEN POKE P, 0, 0, 0, 0, 0, 0 : P = P + 6 : RETURN
+815 GOSUB 590
 820 I = (A - 45) * 5 : IF I >= 195 THEN 830
 822 R0 = F(I) : R1 = F(I + 1) : R2 = F(I + 2) : R3 = F(I + 3) : R4 = F(I + 4) : GOTO 836
 830 I = I - 195 : R0 = U(I) : R1 = U(I + 1) : R2 = U(I + 2) : R3 = U(I + 3) : R4 = U(I + 4)

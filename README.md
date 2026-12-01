@@ -36,22 +36,7 @@ and the SC-7852 has no second static output on the connector. So SDA is driven b
 
 ## Connection
 
-```
-PC-1600 (60-pin)                                          I2C device / module
-                    Schottky diode (BAT43, BAT85, 1N5817)
-pin 29 CMTOUT ──────────────|<|─────────────┬──────────────────────  SCL
-               (cathode/stripe toward pin 29)│
-                                            4.7k (optional)
-                                             │
-                                            VCC
-                    Schottky diode
-pin 31 A8     ──────────────|<|─────────────┬──────────────────────  SDA
-               (cathode/stripe toward pin 31)│
-                                            4.7k (optional)
-                                             │
-pin 27 CMTIN  ───────────[ 470 ohm ]─────────┘            (to the SDA node)  VCC
-pin 52-54 GND ───────────────────────────────────────────────────────────── GND
-```
+![Connection of an I2C device to the 60-pin connector of the PC-1600: pins 29 (SCL), 31 (SDA drive), 27 (SDA read) and GND 52-54, two diodes and a 470 ohm resistor](img/pc1600_i2c_connection.png)
 
 - **VCC** is the supply of the I2C device (3.3 V or 5 V) with its own supply and a common GND.
   The pull-up resistors (4.7-10 kΩ) are not needed if the module already has them.

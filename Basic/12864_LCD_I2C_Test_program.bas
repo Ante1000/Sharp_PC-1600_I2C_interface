@@ -47,7 +47,8 @@
 430 GOSUB 900 : NEXT Q : RETURN
 600 B = 1 : GOSUB 610
 605 B = 0 : GOTO 610
-610 POKE TX, &80, &B0 + Y + B, &80, &10 + INT ((X + CO) / 16), &80, (X + CO) AND 15, &40 : P = TX + 7
+610 POKE TX, &80, &B0 + Y + B, &80, &10 + INT ((X + CO) / 16)
+612 POKE TX + 5, &80, (X + CO) AND 15, &40 : P = TX + 7
 620 FOR J = 1 TO LEN (T$) : M$ = MID$ (T$, J, 1) : A = ASC (M$) : GOSUB 800 : NEXT J : GOTO 760
 700 REM --- PAGE Y WITH T$ CENTRED, 2 DOTS LOWER (B = 1: UPPER BITS TO PAGE Y + 1) ---
 705 B = 1 : GOSUB 710

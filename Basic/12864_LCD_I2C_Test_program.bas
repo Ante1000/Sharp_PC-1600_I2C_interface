@@ -6,7 +6,7 @@
 50 IF PEEK (IC) <> 62 OR PEEK (IC + 1) <> 1 THEN PRINT "I2C NOT INSTALLED" : END
 55 REM --- CLOCK TO 12:00:00 (THE DATE STAYS; TIME = MMDDHH.mmss) ---
 56 B = INT (INT (TIME) / 100) * 100 + 12 : TIME = B
-60 DIM F(194) : DIM U(194) : AD = &A0 : SH = &C8 : CO = 0 : CT = 32 : RR = &25 : DIM Z(4)
+60 DIM F(194) : DIM U(194) : AD = &A0 : SH = &C8 : CO = 0 : CT = 32 : RR = &25
 62 WAIT 64 : PRINT "Reading the font..." : WAIT 0
 64 FOR J = 0 TO 194 : READ F(J) : NEXT J : FOR J = 0 TO 194 : READ U(J) : NEXT J
 70 D = &3F
@@ -64,10 +64,11 @@
 800 REM --- CHARACTER A (45-122): 5 COLUMNS + 1 BLANK AT P, UP = 0 LOWER PAGE, 1 UPPER PAGE ---
 810 IF A < 45 OR A > 122 THEN POKE P, 0, 0, 0, 0, 0, 0 : P = P + 6 : RETURN
 820 I = (A - 45) * 5 : IF I >= 195 THEN 830
-825 FOR K = 0 TO 4 : Z(K) = F(I + K) : NEXT K : GOTO 840
-830 I = I - 195 : FOR K = 0 TO 4 : Z(K) = U(I + K) : NEXT K
-840 FOR K = 0 TO 4 : BV = Z(K) * SU : IF UP = 1 THEN LET BV = INT (Z(K) / SD)
-842 POKE P + K, BV AND 255 : NEXT K : POKE P + 5, 0 : P = P + 6 : RETURN
+825 FOR K = 0 TO 4 : BV = F(I + K) * SU : IF UP = 1 THEN LET BV = INT (F(I + K) / SD)
+827 POKE P + K, BV AND 255 : NEXT K : GOTO 845
+830 I = I - 195 : FOR K = 0 TO 4 : BV = U(I + K) * SU : IF UP = 1 THEN LET BV = INT (U(I + K) / SD)
+832 POKE P + K, BV AND 255 : NEXT K
+845 POKE P + 5, 0 : P = P + 6 : RETURN
 850 REM --- N AS TEXT WITHOUT THE BLANK INTO N$ ---
 852 N$ = STR$ (N) : IF LEFT$ (N$, 1) = " " THEN LET N$ = MID$ (N$, 2)
 854 RETURN

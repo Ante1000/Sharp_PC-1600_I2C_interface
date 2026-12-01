@@ -73,10 +73,12 @@
 822 R0 = F(I) : R1 = F(I + 1) : R2 = F(I + 2) : R3 = F(I + 3) : R4 = F(I + 4) : GOTO 836
 830 I = I - 195 : R0 = U(I) : R1 = U(I + 1) : R2 = U(I + 2) : R3 = U(I + 3) : R4 = U(I + 4)
 836 IF V = 1 THEN 843
-841 POKE P, R0 * L AND 255, R1 * L AND 255, R2 * L AND 255
-842 POKE P + 3, R3 * L AND 255, R4 * L AND 255, 0 : P = P + 6 : RETURN
-843 POKE P, INT (R0 / O), INT (R1 / O), INT (R2 / O)
-844 POKE P + 3, INT (R3 / O), INT (R4 / O), 0 : P = P + 6 : RETURN
+837 R0 = R0 * L - 256 * INT (R0 / O) : R1 = R1 * L - 256 * INT (R1 / O)
+838 R2 = R2 * L - 256 * INT (R2 / O) : R3 = R3 * L - 256 * INT (R3 / O)
+839 R4 = R4 * L - 256 * INT (R4 / O) : GOTO 846
+843 R0 = INT (R0 / O) : R1 = INT (R1 / O) : R2 = INT (R2 / O)
+844 R3 = INT (R3 / O) : R4 = INT (R4 / O)
+846 POKE P, R0, R1, R2, R3, R4, 0 : P = P + 6 : RETURN
 850 REM --- N AS TEXT WITHOUT THE BLANK INTO N$ ---
 852 N$ = STR$ (N) : IF LEFT$ (N$, 1) = " " THEN LET N$ = MID$ (N$, 2)
 854 RETURN

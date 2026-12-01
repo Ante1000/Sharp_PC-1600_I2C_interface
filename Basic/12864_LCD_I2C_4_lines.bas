@@ -5,7 +5,7 @@
 40 CLEAR : WAIT 0 : IC = &C400 : IA = &C5FC : TX = &C700
 50 IF PEEK (IC) <> 62 OR PEEK (IC + 1) <> 1 THEN PRINT "I2C NOT INSTALLED" : END
 60 DIM F(194) : DIM U(194) : AD = &A0 : SH = &C8 : CO = 0 : CT = 32 : RR = &25
-62 WAIT 64 : PRINT "Reading the font... (4 lines v2)" : WAIT 0
+62 WAIT 64 : PRINT "Reading the font... (4 lines v3)" : WAIT 0
 64 FOR J = 0 TO 194 : READ F(J) : NEXT J : FOR J = 0 TO 194 : READ U(J) : NEXT J
 70 D = &3F
 72 POKE IA, D, 0, 0 : CALL IC, E : IF E = 0 THEN 80
@@ -106,7 +106,7 @@
 1820 AD = &A0 : SH = &C8 : CO = 0
 1830 POKE TX, 0, AD, SH : P = TX + 3 : GOSUB 900 : RETURN
 1900 REM --- THE LINES 1, 2, 4 (PAGES 0, 2, 6); THE CLOCK LINE (PAGE 4) COMES AFTER THE TEST ---
-1910 T$ = "I2C interface PC1600" : Y = 0 : GOSUB 700
+1910 T$ = "I2C interface PC1600" : Y = 0 : GOSUB 700 : GOSUB 700
 1920 T$ = FT$ : Y = 2 : GOSUB 700
 1940 T$ = RM$ : Y = 6 : GOSUB 700 : RETURN
 1950 REM --- CLOCK LINE (PAGE 4) ---
